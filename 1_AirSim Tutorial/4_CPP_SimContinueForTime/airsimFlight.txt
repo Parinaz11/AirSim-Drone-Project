@@ -1,0 +1,299 @@
+--------------------------------- Velocity-based movement --------------------------------- 
+moveByVelocityAsync()
+Purpose: Move the drone at a specified velocity along the X, Y, and Z axes. (velocity control)
+moveByVelocityAsync(vx, vy, vz, duration);
+Characteristics:
+- Controls velocity rather than a destination.
+- Uses the world NED coordinate frame (North, East, Down).
+- The drone maintains the commanded velocity for the specified duration.
+- You decide the direction and speed of movement.
+- Useful for continuous movement and custom flight patterns.
+When to use it:
+- Moving forward, backward, left, or right at a controlled speed.
+- Moving diagonally.
+- Implementing custom movement algorithms.
+- Controlling a drone based on sensor feedback.
+
+
+***
+moveByVelocityZAsync()
+Purpose: Control horizontal velocity while maintaining a specified altitude (Z coordinate). (velocity + altitude)
+moveByVelocityZAsync(vx, vy, z, duration);
+Characteristics:
+- Controls horizontal velocity.
+- Maintains a specified Z position rather than specifying vertical velocity.
+- Useful when you want horizontal movement without changing altitude.
+- Z uses the NED coordinate system.
+When to use it:
+- Flying forward while maintaining a constant altitude.
+- Moving around an environment without accidentally climbing or descending.
+- Performing horizontal scanning or surveillance.
+
+
+***
+moveByVelocityBodyFrameAsync()
+Purpose: Move the drone relative to its own orientation rather than the world's coordinate system. (velocity control)
+moveByVelocityBodyFrameAsync(vx, vy, vz, duration);
+Characteristics:
+- Uses the drone's local body coordinate frame.
+- Forward movement means forward relative to where the drone is facing.
+- The movement direction changes as the drone rotates.
+- Useful for orientation-independent movement commands.
+When to use it:
+- Moving forward relative to the drone's current heading.
+- Implementing movements that depend on the drone's orientation.
+- Developing autonomous navigation and tracking systems.
+
+
+***
+moveByVelocityZBodyFrameAsync()
+Purpose: Control horizontal velocity relative to the drone's orientation while maintaining a specified altitude.
+moveByVelocityZBodyFrameAsync(vx, vy, z, duration)
+Characteristics:
+- Horizontal velocity is specified in the body frame.
+- Z is specified as a local NED position.
+- Combines body-relative horizontal movement with altitude control.
+When to use it:
+- Moving forward relative to the drone while maintaining altitude.
+- Tracking an object while keeping a stable flight height.
+
+
+
+--------------------------------- Position-based movement --------------------------------- 
+Unlike velocity-based methods, these methods tell the drone where to go.
+moveToPositionAsync()
+Purpose: Move the drone to a specific XYZ coordinate.
+moveToPositionAsync(x, y, z, velocity);
+Characteristics:
+- Specifies a destination rather than a velocity vector.
+- You specify the maximum movement speed.
+- AirSim calculates the movement required to reach the destination.
+- The drone automatically adjusts its velocity as it approaches the target.
+- Uses the world NED coordinate system.
+When to use it:
+- Moving to a specific point in the environment.
+- Navigating between waypoints.
+- Flying to a known location.
+- Implementing point-to-point navigation.
+
+
+***
+moveToZAsync()
+Purpose: Change the drone's altitude without specifying a new horizontal destination.
+moveToZAsync(z, velocity);
+Characteristics:
+- Controls only the Z position.
+- Maintains the drone's horizontal position.
+- You specify the desired altitude and vertical movement speed.
+- Uses the NED coordinate system.
+When to use it:
+- Taking the drone to a particular altitude.
+- Ascending or descending while staying in approximately the same horizontal position.
+- Establishing a flight altitude before beginning a mission.
+
+
+***
+moveToGPSAsync()
+Purpose: Move the drone to a geographical location using GPS coordinates.
+moveToGPSAsync(latitude, longitude, altitude, velocity);
+Characteristics:
+- Uses latitude, longitude, and altitude instead of local XYZ coordinates.
+- Suitable for geographically defined destinations.
+- Requires a suitable GPS/geographic environment configuration.
+When to use it:
+- Simulating geographically defined drone missions.
+- Navigating between real-world GPS waypoints.
+- Working with geospatial datasets.
+
+
+--------------------------------- Path-based movement --------------------------------- 
+These methods are useful when the drone needs to follow a predefined trajectory.
+
+moveOnPathAsync()
+Purpose: Make the drone follow a sequence of predefined 3D points.
+moveOnPathAsync(path, velocity);
+Characteristics:
+- Accepts a collection of 3D coordinates.
+- The drone follows the supplied path rather than simply moving toward one destination.
+- You specify the desired movement speed.
+- AirSim uses a path-following algorithm (Carrot following by default).
+- Supports parameters such as lookahead and drivetrain configuration.
+When to use it:
+- Following a predefined flight route.
+- Flying through multiple waypoints.
+- Creating repeatable flight missions.
+- Collecting images along a predefined trajectory.
+- Simulating inspection or surveying missions.
+Example: You want the drone to fly through these points:
+vector<Vector3r> path = {
+    Vector3r(10, 0, -5),
+    Vector3r(20, 10, -5),
+    Vector3r(30, 10, -10),
+    Vector3r(40, 0, -5)
+};
+client.moveOnPathAsync(path, 5);
+
+
+***
+moveByManualAsync()
+Purpose: Provide a manual-style movement command with velocity limits.
+moveByManualAsync(vx_max, vy_max, z_min, duration);
+Characteristics:
+- Provides maximum horizontal velocity limits.
+- Includes a minimum Z boundary.
+- Intended for manual-style control rather than specifying a particular destination.
+- Supports drivetrain and yaw configuration.
+When to use it:
+- Simulating manual flight control.
+- Exploring constrained movement.
+- Implementing certain interactive control systems.
+
+
+
+--------------------------------- Rotation and orientation control --------------------------------- 
+Movement isn't always about changing the drone's position. Sometimes you want it to rotate while staying in approximately the same location.
+
+
+rotateToYawAsync()
+Purpose: Rotate the drone to a specific yaw angle.
+rotateToYawAsync(yaw);
+Characteristics:
+- Specifies an absolute yaw angle.
+- The drone rotates until it reaches the desired heading.
+- Does not require specifying a new position.
+- Yaw is expressed in radians in the API.
+When to use it:
+- Making the drone face a particular direction.
+- Aligning the camera before taking photographs.
+- Preparing for a flight in a specific direction.
+
+
+***
+rotateByYawRateAsync()
+Purpose: Rotate the drone at a specified angular velocity for a specified duration.
+rotateByYawRateAsync(yaw_rate, duration);
+Characteristics:
+- Controls the rate of rotation rather than the final heading.
+- Rotation speed is specified in radians per second.
+- Rotation continues for the specified duration.
+- Unlike rotateToYawAsync(), you don't specify the final orientation.
+When to use it:
+- Performing continuous rotation.
+- Scanning the surroundings.
+- Capturing panoramic images.
+- Testing rotational movement.
+
+
+***
+hoverAsync()
+Purpose: Stop horizontal movement and maintain the drone's current position.
+Characteristics:
+- Commands the drone to hover.
+- Useful after completing a movement command.
+- Helps stabilize the drone before another operation.
+When to use it:
+- Waiting at a particular location.
+- Pausing between waypoints.
+- Stabilizing before capturing images.
+
+
+--------------------------------- Low-level flight control ---------------------------------
+These methods provide more direct control over the drone's attitude, angular rates, and throttle.
+Unlike the previous methods, they require a better understanding of quadrotor dynamics.
+
+moveByRollPitchYawZAsync()
+Purpose: Control roll, pitch, and yaw angles while specifying the desired altitude.
+moveByRollPitchYawZAsync(roll, pitch, yaw, z, duration);
+- Roll: Tilting sideways.
+- Pitch: Tilting forward or backward.
+- Yaw: Rotating around the vertical axis.
+- Z: Desired altitude coordinate.
+When to use it: Learning attitude control, experimenting with flight dynamics, or implementing custom flight controllers. 
+
+
+***
+moveByRollPitchYawThrottleAsync()
+Purpose: Control the drone using attitude angles and throttle.
+moveByRollPitchYawThrottleAsync(roll, pitch, yaw, throttle, duration);
+Characteristics:
+- You directly specify the desired roll, pitch, and yaw.
+- Throttle controls the thrust input.
+- Does not directly specify a target position or velocity.
+When to use it: Studying how attitude and thrust affect drone movement.
+
+
+***
+moveByRollPitchYawrateThrottleAsync()
+Purpose: Control roll and pitch angles, yaw angular velocity, and throttle.
+moveByRollPitchYawrateThrottleAsync(
+    roll, pitch, yaw_rate, throttle, duration
+);
+When to use it: Implementing more advanced flight control where you want to control the drone's tilt and rotational speed.
+
+
+***
+moveByRollPitchYawrateZAsync()
+Purpose: Control roll and pitch angles, yaw rate, and altitude.
+moveByRollPitchYawrateZAsync(
+    roll, pitch, yaw_rate, z, duration
+);
+When to use it: Experimenting with attitude control while keeping altitude under position control.
+
+
+***
+moveByAngleRatesZAsync()
+Purpose: Control angular rates directly while maintaining a specified altitude.
+moveByAngleRatesZAsync(
+    roll_rate, pitch_rate, yaw_rate, z, duration
+);
+When to use it: Studying angular-rate control and developing lower-level controllers.
+
+
+***
+moveByAngleRatesThrottleAsync()
+Purpose: Control roll, pitch, and yaw rates directly, together with throttle.
+moveByAngleRatesThrottleAsync(
+    roll_rate, pitch_rate, yaw_rate, throttle, duration
+);
+When to use it: Advanced experiments involving direct angular-rate and thrust control.
+
+
+***
+moveByMotorPWMsAsync()
+Purpose: Directly specify the PWM signals for the individual motors.
+moveByMotorPWMsAsync(
+    front_right_pwm,
+    rear_left_pwm,
+    front_left_pwm,
+    rear_right_pwm,
+    duration
+);
+When to use it: Advanced research involving motor-level control, custom controllers, or low-level quadrotor dynamics.
+
+
+--------------------------------- Other important flight commands ---------------------------------
+takeoffAsync() ->	Take off from the ground.
+landAsync() ->	Land the drone.
+goHomeAsync() ->	Return to the home location.
+armDisarm(true) ->	Arm the drone.
+armDisarm(false) ->	Disarm the drone.
+enableApiControl(true) ->	Enable programmatic API control.
+enableApiControl(false) ->	Release API control.
+
+
+
+--------------------------------- Summary---------------------------------
+What you want to do | Recommended method
+
+Move in a direction at a specific speed ->	moveByVelocityAsync()
+Move horizontally while maintaining altitude ->	moveByVelocityZAsync()
+Move relative to the drone's heading ->	moveByVelocityBodyFrameAsync()
+Move to a specific XYZ coordinate ->	moveToPositionAsync()
+Change altitude only ->	moveToZAsync()
+Follow multiple predefined waypoints ->	moveOnPathAsync()
+Navigate to GPS coordinates ->	moveToGPSAsync()
+Rotate to a particular heading ->	rotateToYawAsync()
+Rotate continuously at a given rate ->	rotateByYawRateAsync()
+Stop and hover ->	hoverAsync()
+Control drone attitude directly ->	moveByRollPitchYawZAsync()
+Control individual motors ->	moveByMotorPWMsAsync()
