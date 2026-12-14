@@ -1,0 +1,4 @@
+accelerometer_noise_density: 0.0023535959
+gyroscope_noise_density:     0.0000872665
+accelerometer_random_walk:   0.0000124818
+gyroscope_random_walk:       0.0000009974

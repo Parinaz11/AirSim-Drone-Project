@@ -1,0 +1,13 @@
+cam0:
+  T_cam_imu:
+  - [0.0, 1.0, 0.0, 0.0]
+  - [0.0, 0.0, 1.0, 0.0]
+  - [1.0, 0.0, 0.0, -0.300000]
+  - [0.0, 0.0, 0.0, 1.0]
+  cam_overlaps: []
+  camera_model: pinhole
+  distortion_coeffs: [0.0, 0.0, 0.0, 0.0]
+  distortion_model: radial-tangential
+  intrinsics: [256.000000, 256.000000, 256.000000, 256.000000]
+  resolution: [512, 512]
+  rostopic: /front/image_raw

@@ -1,0 +1,41 @@
+AirSimDataCollector8 parameters used for this dataset
+
+[timing]
+BaseRateHz 300
+ImuHz 300
+CameraHz 30
+GpsHz 10
+GroundTruthHz 30
+BarometerHz 10
+DatasetDurationSec 60
+
+[camera]
+Name front
+Resolution 512x512
+FovDeg 90
+OffsetX(m, body FRD) 0.3
+Orientation forward-looking (roll/pitch/yaw = 0)
+
+[imu noise (settings.json 'Imu')]
+AngularRandomWalk[deg/sqrt(hr)] 0.3
+GyroBiasStability[deg/hr] 4.6
+GyroBiasStabilityTau[s] 500
+VelocityRandomWalk[mg/sqrt(Hz)] 0.24
+AccelBiasStability[ug] 36
+AccelBiasStabilityTau[s] 800
+
+[flight]
+Trajectory 3 (1=S-curve+staircase, 2=bent figure-8 of rounded squares, 3=tilted ellipse)
+PathScale 1
+YawFollowGain 0.4 (traj 2/3; traj 1 follows fully)
+SpeedModDepth 0.3
+SpeedModPeriod 9
+RampTimeSec 4
+TargetAltitude 40
+DatasetDurationSec 60
+ControlHz 30
+
+[frames]
+IMU/body: FRD (x forward, y right, z down). Accelerometer = specific force (hover: z ~ -9.8).
+Ground truth: pose of the body in the NED world frame whose origin is the vehicle start point.
+AirSim settings.json is copied next to this file (settings.json) if it was found.

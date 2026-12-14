@@ -1,0 +1,75 @@
+{
+  "SeeDocsAt": "https://github.com/Microsoft/AirSim/blob/master/docs/settings_json.md",
+  "SettingsVersion": 1.2,
+  "SimMode": "Multirotor",
+  "ClockType": "SteppableClock",
+  "ClockSpeed": 1.0,
+  "PhysicsEngineName": "FastPhysicsEngine",
+  "ViewMode": "FlyWithMe",
+  "OriginGeoPoint": {
+    "Latitude": 35.7704718980,
+    "Longitude": 51.1835110188,
+    "Altitude": 40.0
+  },
+  "Vehicles": {
+    "Drone": {
+      "VehicleType": "SimpleFlight",
+      "AutoCreate": true,
+      "EnableCollisionPassthrough": false,
+      "Sensors": {
+        "Imu": {
+          "SensorType": 2,
+          "Enabled": true,
+          "AngularRandomWalk": 0.30,
+          "GyroBiasStabilityTau": 500,
+          "GyroBiasStability": 4.6,
+          "VelocityRandomWalk": 0.24,
+          "AccelBiasStabilityTau": 800,
+          "AccelBiasStability": 36
+        },
+        "ImuGT": {
+          "SensorType": 2,
+          "Enabled": true,
+          "AngularRandomWalk": 0.0,
+          "GyroBiasStabilityTau": 500,
+          "GyroBiasStability": 0.0,
+          "VelocityRandomWalk": 0.0,
+          "AccelBiasStabilityTau": 800,
+          "AccelBiasStability": 0.0
+        },
+        "Gps": {
+          "SensorType": 3,
+          "Enabled": true
+        },
+        "Barometer": {
+          "SensorType": 1,
+          "Enabled": true
+        },
+        "Magnetometer": {
+          "SensorType": 4,
+          "Enabled": true
+        }
+      },
+      "Cameras": {
+        "front": {
+          "CaptureSettings": [
+            {
+              "ImageType": 0,
+              "Width": 512,
+              "Height": 512,
+              "FOV_Degrees": 90,
+              "AutoExposureSpeed": 100,
+              "MotionBlurAmount": 0
+            }
+          ],
+          "X": 0.30,
+          "Y": 0.0,
+          "Z": 0.0,
+          "Pitch": -90.0,
+          "Roll": 0.0,
+          "Yaw": 0.0
+        }
+      }
+    }
+  }
+}
